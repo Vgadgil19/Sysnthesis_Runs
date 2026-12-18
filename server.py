@@ -19,7 +19,7 @@ BEST_ORDER = {
 @mcp.tool
 def log_run(
     design : str,
-    config : str,
+    run_config: str, 
     wns_ns : float, 
     tns_ns : float,
     area_um2 : float,
@@ -34,7 +34,7 @@ def log_run(
         cur = conn.execute(
             """ 
             INSERT INTO runs(design, config, wns_ns, tns_ns, area_um2, power_mw, freq_mhz) VALUES (?,?,?,?,?,?,?)
-            """, (design, config, wns_ns, tns_ns, area_um2, power_mw, freq_mhz)
+            """, (design, run_config, wns_ns, tns_ns, area_um2, power_mw, freq_mhz)
         )
     return{"status" : "logged", "run_id" : cur.lastrowid}
 
